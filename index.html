@@ -1,0 +1,226 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "تيشرتات ترند - أحدث صيحات الموضة" },
+      { name: "description", content: "تشكيلة مميزة من التيشرتات الترند بأسعار تبدأ من 150 جنيه. اطلب الآن واتصل على 01096467847" },
+      { property: "og:title", content: "تيشرتات ترند - أحدث صيحات الموضة" },
+      { property: "og:description", content: "تشكيلة مميزة من التيشرتات الترند بأسعار من 150 إلى 750 جنيه" },
+    ],
+  }),
+  component: Index,
+});
+
+const PHONE = "01096467847";
+
+const products = [
+  { id: 1, name: "تيشرت أوفر سايز أسود", price: 250, tag: "الأكثر مبيعاً", gradient: "from-zinc-800 to-zinc-950" },
+  { id: 2, name: "تيشرت كلاسيك أبيض", price: 150, tag: "اقتصادي", gradient: "from-slate-100 to-slate-300" },
+  { id: 3, name: "تيشرت بولو بريميوم", price: 450, tag: "جديد", gradient: "from-amber-700 to-amber-900" },
+  { id: 4, name: "تيشرت بطبعة ترند", price: 320, tag: "ترند", gradient: "from-rose-500 to-rose-800" },
+  { id: 5, name: "تيشرت قطن مصري فاخر", price: 550, tag: "بريميوم", gradient: "from-emerald-700 to-emerald-950" },
+  { id: 6, name: "تيشرت ستريت وير", price: 380, tag: "ستايل", gradient: "from-indigo-700 to-indigo-950" },
+  { id: 7, name: "تيشرت ليمتد إديشن", price: 750, tag: "حصري", gradient: "from-yellow-500 to-yellow-700" },
+  { id: 8, name: "تيشرت رياضي درايفت", price: 290, tag: "رياضي", gradient: "from-sky-600 to-sky-900" },
+];
+
+function Index() {
+  const [filter, setFilter] = useState<"all" | "low" | "mid" | "high">("all");
+
+  const filtered = products.filter((p) => {
+    if (filter === "low") return p.price <= 250;
+    if (filter === "mid") return p.price > 250 && p.price <= 500;
+    if (filter === "high") return p.price > 500;
+    return true;
+  });
+
+  const orderHref = (name: string, price: number) =>
+    `https://wa.me/2${PHONE}?text=${encodeURIComponent(`أريد طلب: ${name} بسعر ${price} ج`)}`;
+
+  return (
+    <div dir="rtl" className="min-h-screen bg-background text-foreground">
+      {/* Top bar */}
+      <div className="bg-foreground text-background text-center text-xs sm:text-sm py-2 px-4">
+        🚚 شحن لجميع المحافظات • الدفع عند الاستلام • للطلب: <a href={`tel:${PHONE}`} className="font-bold underline">{PHONE}</a>
+      </div>
+
+      {/* Header */}
+      <header className="border-b sticky top-0 bg-background/80 backdrop-blur z-40">
+        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+          <div className="text-2xl font-black tracking-tight">TREND<span className="text-rose-600">.</span></div>
+          <a
+            href={`tel:${PHONE}`}
+            className="inline-flex items-center gap-2 bg-foreground text-background px-4 py-2 rounded-full text-sm font-semibold hover:opacity-90"
+          >
+            📞 اتصل الآن
+          </a>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="max-w-6xl mx-auto px-4 py-16 sm:py-24 grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <span className="inline-block bg-rose-100 text-rose-700 px-3 py-1 rounded-full text-xs font-bold mb-4">
+              مجموعة 2026 ✨
+            </span>
+            <h1 className="text-4xl sm:text-6xl font-black leading-tight mb-4">
+              تيشرتات ترند<br />
+              <span className="text-rose-600">بأقوى الأسعار</span>
+            </h1>
+            <p className="text-lg text-muted-foreground mb-6">
+              تشكيلة فاخرة من التيشرتات بخامات قطن 100% وتصاميم عصرية. الأسعار تبدأ من <b>150 جنيه</b> وحتى <b>750 جنيه</b>.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a href="#products" className="bg-foreground text-background px-6 py-3 rounded-full font-bold hover:opacity-90">
+                تسوّق الآن
+              </a>
+              <a href={`https://wa.me/2${PHONE}`} className="border-2 border-foreground px-6 py-3 rounded-full font-bold hover:bg-foreground hover:text-background transition">
+                💬 واتساب
+              </a>
+            </div>
+            <div className="flex gap-6 mt-8 text-sm">
+              <div><div className="text-2xl font-black">+5000</div><div className="text-muted-foreground">عميل سعيد</div></div>
+              <div><div className="text-2xl font-black">+50</div><div className="text-muted-foreground">تصميم</div></div>
+              <div><div className="text-2xl font-black">4.9★</div><div className="text-muted-foreground">تقييم</div></div>
+            </div>
+          </div>
+          <div className="relative">
+            <div className="aspect-square rounded-3xl bg-gradient-to-br from-rose-500 via-rose-600 to-zinc-900 p-8 flex items-center justify-center text-background text-center shadow-2xl">
+              <div>
+                <div className="text-7xl mb-4">👕</div>
+                <div className="text-3xl font-black">خصم حتى 30%</div>
+                <div className="mt-2 opacity-90">على أول طلب</div>
+              </div>
+            </div>
+            <div className="absolute -bottom-4 -right-4 bg-background border-2 border-foreground rounded-2xl px-4 py-3 shadow-lg">
+              <div className="text-xs text-muted-foreground">يبدأ من</div>
+              <div className="text-2xl font-black">150 ج</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Filters */}
+      <section id="products" className="border-t">
+        <div className="max-w-6xl mx-auto px-4 py-10">
+          <div className="flex items-end justify-between mb-6 flex-wrap gap-4">
+            <div>
+              <h2 className="text-3xl sm:text-4xl font-black">المجموعة الكاملة</h2>
+              <p className="text-muted-foreground mt-1">اختر التيشرت اللي يناسبك</p>
+            </div>
+            <div className="flex gap-2 flex-wrap">
+              {[
+                { k: "all", l: "الكل" },
+                { k: "low", l: "حتى 250 ج" },
+                { k: "mid", l: "250 - 500 ج" },
+                { k: "high", l: "+500 ج" },
+              ].map((b) => (
+                <button
+                  key={b.k}
+                  onClick={() => setFilter(b.k as typeof filter)}
+                  className={`px-4 py-2 rounded-full text-sm font-semibold border-2 transition ${
+                    filter === b.k
+                      ? "bg-foreground text-background border-foreground"
+                      : "border-border hover:border-foreground"
+                  }`}
+                >
+                  {b.l}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            {filtered.map((p) => (
+              <div key={p.id} className="group border rounded-2xl overflow-hidden hover:shadow-xl transition bg-card">
+                <div className={`aspect-square bg-gradient-to-br ${p.gradient} relative flex items-center justify-center`}>
+                  <div className="text-6xl sm:text-7xl group-hover:scale-110 transition">👕</div>
+                  <span className="absolute top-3 right-3 bg-background/90 text-foreground text-[10px] sm:text-xs font-bold px-2 py-1 rounded-full">
+                    {p.tag}
+                  </span>
+                </div>
+                <div className="p-3 sm:p-4">
+                  <h3 className="font-bold text-sm sm:text-base mb-1 line-clamp-1">{p.name}</h3>
+                  <div className="flex items-baseline gap-1 mb-3">
+                    <span className="text-xl sm:text-2xl font-black text-rose-600">{p.price}</span>
+                    <span className="text-xs text-muted-foreground">ج.م</span>
+                  </div>
+                  <div className="flex gap-2">
+                    <a
+                      href={orderHref(p.name, p.price)}
+                      target="_blank"
+                      rel="noopener"
+                      className="flex-1 bg-foreground text-background text-center text-xs sm:text-sm font-bold py-2 rounded-full hover:opacity-90"
+                    >
+                      اطلب
+                    </a>
+                    <a
+                      href={`tel:${PHONE}`}
+                      className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center border-2 border-foreground rounded-full hover:bg-foreground hover:text-background transition"
+                      aria-label="اتصل"
+                    >
+                      📞
+                    </a>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="border-t bg-muted/30">
+        <div className="max-w-6xl mx-auto px-4 py-12 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          {[
+            { i: "🚚", t: "شحن سريع", d: "لكل المحافظات" },
+            { i: "💵", t: "الدفع عند الاستلام", d: "بدون مقدم" },
+            { i: "🔄", t: "استبدال خلال 14 يوم", d: "ضمان الجودة" },
+            { i: "✅", t: "قطن 100%", d: "خامة فاخرة" },
+          ].map((f) => (
+            <div key={f.t}>
+              <div className="text-4xl mb-2">{f.i}</div>
+              <div className="font-bold">{f.t}</div>
+              <div className="text-sm text-muted-foreground">{f.d}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="bg-foreground text-background">
+        <div className="max-w-6xl mx-auto px-4 py-14 text-center">
+          <h2 className="text-3xl sm:text-4xl font-black mb-3">جاهز تطلب تيشرتك؟</h2>
+          <p className="opacity-80 mb-6">اتصل بنا الآن واحجز قطعتك المفضلة قبل نفاد الكمية</p>
+          <a
+            href={`tel:${PHONE}`}
+            className="inline-block bg-rose-600 hover:bg-rose-700 text-white text-2xl sm:text-3xl font-black px-8 py-4 rounded-full"
+          >
+            📞 {PHONE}
+          </a>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t">
+        <div className="max-w-6xl mx-auto px-4 py-6 text-center text-sm text-muted-foreground">
+          © 2026 TREND. جميع الحقوق محفوظة • للطلب: <a href={`tel:${PHONE}`} className="font-bold text-foreground">{PHONE}</a>
+        </div>
+      </footer>
+
+      {/* Floating WhatsApp */}
+      <a
+        href={`https://wa.me/2${PHONE}`}
+        target="_blank"
+        rel="noopener"
+        className="fixed bottom-5 left-5 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center text-2xl shadow-2xl z-50"
+        aria-label="واتساب"
+      >
+        💬
+      </a>
+    </div>
+  );
+}
